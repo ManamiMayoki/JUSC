@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club Executive Body</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4fff6;
+      color: #2d3e3f;
+      padding-top: 90px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #2e7d32;
+      color: white;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      gap: 10px;
+    }
+    .logo img {
+      height: 60px;
+      background-color: white;
+      padding: 8px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .nav-links li {
+      position: relative;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px;
+      display: block;
+      transition: background-color 0.3s ease;
+    }
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      background-color: #388e3c;
+      padding: 10px;
+      list-style: none;
+      min-width: 160px;
+      z-index: 10;
+      border-radius: 5px;
+    }
+    .dropdown-menu li a {
+      padding: 8px 12px;
+      color: white;
+      display: block;
+    }
+    .dropdown-menu li a:hover {
+      background-color: #2e7d32;
+      border-radius: 4px;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .mobile-menu .line {
+      width: 25px;
+      height: 3px;
+      background-color: white;
+      border-radius: 2px;
+    }
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        align-items: center;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: left;
+        width: 100%;
+        background-color: #2e7d32;
+        padding: 10px 0;
+        text-align: left;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        background-color: #388e3c;
+        border-radius: 0;
+        text-align: left;
+      }
+      .mobile-menu {
+        display: flex;
+        margin-top: 10px; 
+      }
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 2rem;
+    }
+    .executive-row, .member-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin: 3rem auto;
+      max-width: 1200px;
+    }
+    .executive, .member {
+      background-color: #ffffff;
+      border-radius: 10px;
+      text-align: center;
+      padding: 1.5rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .executive img, .member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+    .executive .role {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #4a90e2;
+      margin-bottom: 0.5rem;
+    }
+    .name {
+      font-weight: bold;
+      font-size: 1rem;
+    }
+    .info {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    @media (max-width: 768px) {
+      .executive-row {
+        grid-template-columns: 1fr;
+      }
+      .member-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 480px) {
+      .member-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .footer {
+      background-color: #1b5e20;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 60px;
+      flex-wrap: wrap;
+      gap: 80px;
+    }
+    .footer .contact,
+    .footer .links {
+      flex: 0 1 350px;
+      max-width: 350px;
+    }
+    .footer h3 {
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+    .footer p {
+      margin: 8px 0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+      justify-content: flex-start;
+    }
+    .social-icons a {
+      color: white;
+      font-size: 24px;
+      transition: color 0.3s, transform 0.3s;
+    }
+    .social-icons a:hover {
+      color: #a5d6a7;
+      transform: scale(1.2);
+    }
+    @media (max-width: 768px) {
+      .footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 30px 20px;
+      }
+      .footer .contact,
+      .footer .links {
+        flex: 1 1 100%;
+        max-width: 100%;
+        margin-bottom: 20px;
+      }
+      .social-icons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="Images/logo.jpeg" alt="Logo" />
+      <span>Jahangirnagar University Science Club</span>
+    </div>
+    <div class="mobile-menu" onclick="toggleMenu()">
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="hmm.html">Home</a></li>
+      <li><a href="notice&events.html">Notice & Event</a></li>
+      <li class="dropdown">
+        <a href="#">Department ▼</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Content Writing</a></li>
+          <li><a href="#">IT Crew</a></li>
+          <li><a href="#">HR & Management</a></li>
+          <li><a href="#">Public Relation</a></li>
+          <li><a href="#">Scientific Research</a></li>
+          <li><a href="#">R&D</a></li>
+          <li><a href="#">Social Activity</a></li>
+          <li><a href="#">Video Editing</a></li>
+          <li><a href="#">International Affair</a></li>
+          <li><a href="#">Graphics Design</a></li>
+        </ul>
+      </li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="publications.html">Publication</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li class="dropdown">
+        <a href="about_us.html">About Us ▼</a>
+        <ul class="dropdown-menu">
+          <li><a href="Executive_body.html">Executive Body</a></li>
+          <li><a href="advisor_body.html">Advisory Body</a></li>
+          <li><a href="former_committee.html">Former Committee</a></li>
+        </ul>
+      </li>
+      <li><a href="Seminar.html">Seminar</a></li>
+      <li><a href="#">Alumni</a></li>
+      <li><a href="Developer.html">Developer</a></li>
+    </ul>
+  </header>
+
+  <h1>Club Executive Body</h1>
+    <div class="executive-row">
+    <div class="executive">
+      <img src="Images/president.jpeg" alt="President">
+      <div class="role">President</div>
+      <div class="name">Md. Sowrov</div>
+      <div class="info">Department: Botany-49</div>
+    </div>
+    <div class="executive">
+      <img src="https://via.placeholder.com/100" alt="Vice President 1">
+      <div class="role">Vice President</div>
+      <div class="name">Sahabul Haque</div>
+      <div class="info">Department: Statistics-49</div>
+    </div>
+    <div class="executive">
+      <img src="https://via.placeholder.com/100" alt="Vice President 2">
+      <div class="role">Vice President</div>
+      <div class="name">Mahmudul Haque Limon</div>
+      <div class="info">Department: BGE-48</div>
+    </div>
+    <div class="executive">
+      <img src="Images/secretary.jpeg" alt="Secretary">
+      <div class="role">General Secretary</div>
+      <div class="name">Musa</div>
+      <div class="info">Chemistry-50</div>
+    </div>
+    <div class="executive">
+      <img src="https://via.placeholder.com/100" alt="Secretary">
+      <div class="role">Joint Secretary</div>
+      <div class="name">Elora Rashid</div>
+      <div class="info">Chemistry-49</div>
+    </div>
+    <div class="executive">
+      <img src="https://via.placeholder.com/100" alt="Secretary">
+      <div class="role">Joint Secretary</div>
+      <div class="name">Shamim</div>
+      <div class="info">Chemistry-49</div>
+    </div>
+    <div class="executive">
+      <img src="https://via.placeholder.com/100" alt="Secretary">
+      <div class="role">Organizing Secretary</div>
+      <div class="name">Mahmudul Hasan Papon</div>
+      <div class="info">Chemistry-50</div>
+    </div>
+  </div>
+
+    <div class="member-grid">
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 1">
+      <div class="name">Nazmun Nahar Nipa</div>
+      <div class="info">Treasurer - Budget oversight | Microbiology-50</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 2">
+      <div class="name">Md. Farwah Munjir Rafid</div>
+      <div class="info">Joint Treasurer | Public Health and Informatics-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 3">
+      <div class="name">Sukarna Kundu Jaba</div>
+      <div class="info">Office Secretary | Microbiology-50</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 4">
+      <div class="name">Atayur</div>
+      <div class="info">Joint Office Secretary | Botany-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 5">
+      <div class="name">Saju Mandal</div>
+      <div class="info">Head of Promotion | BGE-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 6">
+      <div class="name">Proma Saha Seba</div>
+      <div class="info">Co-head of Promotion | BGE-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 7">
+      <div class="name">Rsfsun Mahamud Jishan</div>
+      <div class="info">Head of Publication | Chemistry-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 8">
+      <div class="name">Lima Khatun</div>
+      <div class="info">Co-Head of Publication | Botany-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 9">
+      <div class="name">Pritom Roy</div>
+      <div class="info">Head of Public Affairs | IIT-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 10">
+      <div class="name">Mst.Afsana Meme</div>
+      <div class="info">Co-Head of Public Affairs | Pharmacy-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 11">
+      <div class="name">Tanvir Mazhar</div>
+      <div class="info">Head of Scientific Research | BGE-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 12">
+      <div class="name">Irfatul Jannat Tania</div>
+      <div class="info">Co-Head of Scientific Research | Botany-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 13">
+      <div class="name">Md.Manoar Hossain</div>
+      <div class="info">Head of Project | BMB-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 14">
+      <div class="name">Sonjoy Rajbonshi</div>
+      <div class="info">Co-Head of Project | BGE-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 15">
+      <div class="name">Maisha Khatun</div>
+      <div class="info">Head of IT | IIT-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 16">
+      <div class="name">Md.Khaleduzzaman Fahim</div>
+      <div class="info">Co-Head of IT | IIT-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 16">
+      <div class="name">Md.Saiful Alam</div>
+      <div class="info">Head of R&D | PHI-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 17">
+      <div class="name">Mahmud Hasan Akib</div>
+      <div class="info">Co-Head of R&D | BGE-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 18">
+      <div class="name">Syed Kayes Mahmud</div>
+      <div class="info">Head of HRM | Statistics-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 19">
+      <div class="name">Most. Umme Afsana Jahan Labiba</div>
+      <div class="info">Co-Head of HRM | IIT-51</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 20">
+      <div class="name">Shajedul Kalam</div>
+      <div class="info">Head of Social Activities | Zoology-50</div>
+    </div>
+    <div class="member">
+      <img src="https://via.placeholder.com/100" alt="Member 21">
+      <div class="name">Tarek Ahmed</div>
+      <div class="info">Co-Head of Social Activities | BGE-51</div>
+    </div>
+    
+  </div>
+
+  <footer class="footer">
+    <div class="contact">
+      <h3>Contact Us</h3>
+      <p>Email: info@jusc.edu.bd</p>
+      <p>Phone: +880123456789</p>
+      <p>Address: Jahangirnagar University, Savar, Dhaka</p>
+    </div>
+    <div class="links">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
